@@ -272,3 +272,35 @@ blockquote {
 .post-action[aria-pressed="true"] .post-action-icon {
     fill: currentColor;
 }
+
+.post-rail {
+    display: none;
+}
+
+@media (min-width: 960px) {
+    .post-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        position: fixed;
+        top: 40vh;
+        left: calc(50% - var(--max-width) / 2 - 4.5rem);
+    }
+
+    .post-rail .post-action {
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+    }
+
+    .post-rail .post-action-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
