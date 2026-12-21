@@ -6,7 +6,7 @@ description:
 category: Announcements
 tags: [blog, news]
 ---
-Back in military service, I always kept a small notebook and a pen tucked into the pocket on my chest. Getting out of our base every morning, I patted my left chest to make sure it was there. Throughout two years of my service, I would pull out the note and jot down ideas and important notes. The habit became second nature since we are not allowed to have an electronic device in the base, but I sometimes miss those days.
+Back in military service, I always kept a small notebook and a pen tucked into the pocket on my chest. Getting out of our base every morning, I patted my left chest to make sure it was there. Throughout two years of my service, I would pull out the note and jot down ideas and important notes. The habit became second nature since we are not allowed to have an electronic device in the base, but I sometimes miss those days.
 
 You might be like "you can still carry a note around, dumbass", and I still do but it doesn't work well. After a few years of work in tech field, especially in super fast paced startup companies, it trained me instantly respond to a slack message rather than pulling up a piece of paper and writing, and tapping down my trackpad and scavenge last meeting note in notion rather than flipping note pages back and forth.
 
