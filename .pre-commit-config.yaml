@@ -6,3 +6,11 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
+  - repo: local
+    hooks:
+      - id: forbid-control-chars
+        name: forbid control characters
+        description: Control characters are invisible and break the XML feed.
+        language: pygrep
+        entry: '[\x00-\x08\x0b\x0c\x0e-\x1f]'
+        types: [text]
