@@ -38,4 +38,62 @@ layout: default
     <div class="post-content">
         {{ content }}
     </div>
+
+    <div class="post-actions">
+        {% include post-actions.html %}
+    </div>
+
+    <div class="post-rail" role="group" aria-label="Post actions">
+        {% include post-actions.html %}
+    </div>
 </article>
+
+<script>
+    (function () {
+        var path = location.pathname;
+        var likeKey = 'liked:' + path;
+        var likes = document.querySelectorAll('[data-action="like"]');
+        var shares = document.querySelectorAll('[data-action="share"]');
+        var shareData = { title: document.title, url: '{{ page.url | absolute_url }}' };
+
+        function track(name) {
+            if (window.posthog) posthog.capture(name, { path: path });
+        }
+        function isLiked() {
+            try { return localStorage.getItem(likeKey) === '1'; } catch (e) { return false; }
+        }
+        function paint(on) {
+            likes.forEach(function (b) {
+                b.setAttribute('aria-pressed', on);
+                b.querySelector('.post-action-label').textContent = on ? 'Liked' : 'Like';
+            });
+        }
+
+        paint(isLiked());
+        likes.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var on = b.getAttribute('aria-pressed') !== 'true';
+                try { on ? localStorage.setItem(likeKey, '1') : localStorage.removeItem(likeKey); } catch (e) { }
+                paint(on);
+                track(on ? 'post_liked' : 'post_unliked');
+            });
+        });
+
+        function setShareLabel(text) {
+            shares.forEach(function (b) { b.querySelector('.post-action-label').textContent = text; });
+        }
+        shares.forEach(function (b) {
+            b.addEventListener('click', function () {
+                track('post_shared');
+                if (navigator.share) {
+                    navigator.share(shareData).catch(function () { });
+                } else {
+                    navigator.clipboard.writeText(shareData.url).then(function () {
+                        setShareLabel('Link copied');
+                        setTimeout(function () { setShareLabel('Share'); }, 2000);
+                    });
+                }
+            });
+        });
+    })();
+</script>

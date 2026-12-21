@@ -1,0 +1,12 @@
+<button type="button" class="post-action" data-action="like" aria-pressed="false" aria-label="Like this post" title="Like">
+    <svg class="post-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg>
+    <span class="post-action-label">Like</span>
+</button>
+<button type="button" class="post-action" data-action="share" aria-label="Share this post" title="Share">
+    <svg class="post-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-6"/></svg>
+    <span class="post-action-label">Share</span>
+</button>
+<a class="post-action" href="{{ '/feed.xml' | relative_url }}" aria-label="Subscribe via RSS" title="Subscribe via RSS">
+    <svg class="post-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/></svg>
+    <span class="post-action-label">Subscribe</span>
+</a>

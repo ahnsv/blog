@@ -218,3 +218,89 @@ blockquote {
         font-size: 2.5rem;
     }
 }
+
+.post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 3rem 0 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.post-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--gray);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.6rem 0.9rem 0.6rem 0.7rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.post-action:hover {
+    color: var(--fg);
+    background: rgba(128, 128, 128, 0.14);
+}
+
+.post-action:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.post-action-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.post-action[aria-pressed="true"] {
+    color: var(--accent);
+}
+
+.post-action[aria-pressed="true"] .post-action-icon {
+    fill: currentColor;
+}
+
+.post-rail {
+    display: none;
+}
+
+@media (min-width: 960px) {
+    .post-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        position: fixed;
+        top: 40vh;
+        left: calc(50% - var(--max-width) / 2 - 4.5rem);
+    }
+
+    .post-rail .post-action {
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+    }
+
+    .post-rail .post-action-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
