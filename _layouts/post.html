@@ -38,4 +38,51 @@ layout: default
     <div class="post-content">
         {{ content }}
     </div>
+
+    <div class="post-actions">
+        <button type="button" class="post-action" id="like-button" aria-pressed="false">Like</button>
+        <button type="button" class="post-action" id="share-button">Share</button>
+        <a class="post-action" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+    </div>
 </article>
+
+<script>
+    (function () {
+        var path = location.pathname;
+        var likeKey = 'liked:' + path;
+        var like = document.getElementById('like-button');
+        var share = document.getElementById('share-button');
+        var shareData = { title: document.title, url: '{{ page.url | absolute_url }}' };
+
+        function track(name) {
+            if (window.posthog) posthog.capture(name, { path: path });
+        }
+        function isLiked() {
+            try { return localStorage.getItem(likeKey) === '1'; } catch (e) { return false; }
+        }
+        function paint(on) {
+            like.setAttribute('aria-pressed', on);
+            like.textContent = on ? 'Liked' : 'Like';
+        }
+
+        paint(isLiked());
+        like.addEventListener('click', function () {
+            var on = like.getAttribute('aria-pressed') !== 'true';
+            try { on ? localStorage.setItem(likeKey, '1') : localStorage.removeItem(likeKey); } catch (e) { }
+            paint(on);
+            track(on ? 'post_liked' : 'post_unliked');
+        });
+
+        share.addEventListener('click', function () {
+            track('post_shared');
+            if (navigator.share) {
+                navigator.share(shareData).catch(function () { });
+            } else {
+                navigator.clipboard.writeText(shareData.url).then(function () {
+                    share.textContent = 'Link copied';
+                    setTimeout(function () { share.textContent = 'Share'; }, 2000);
+                });
+            }
+        });
+    })();
+</script>
