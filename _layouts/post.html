@@ -40,9 +40,18 @@ layout: default
     </div>
 
     <div class="post-actions">
-        <button type="button" class="post-action" id="like-button" aria-pressed="false">Like</button>
-        <button type="button" class="post-action" id="share-button">Share</button>
-        <a class="post-action" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+        <button type="button" class="post-action" id="like-button" aria-pressed="false">
+            <svg class="post-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg>
+            <span class="post-action-label">Like</span>
+        </button>
+        <button type="button" class="post-action" id="share-button">
+            <svg class="post-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-6"/></svg>
+            <span class="post-action-label">Share</span>
+        </button>
+        <a class="post-action" href="{{ '/feed.xml' | relative_url }}">
+            <svg class="post-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/></svg>
+            <span class="post-action-label">Subscribe</span>
+        </a>
     </div>
 </article>
 
@@ -52,6 +61,7 @@ layout: default
         var likeKey = 'liked:' + path;
         var like = document.getElementById('like-button');
         var share = document.getElementById('share-button');
+        var shareLabel = share.querySelector('.post-action-label');
         var shareData = { title: document.title, url: '{{ page.url | absolute_url }}' };
 
         function track(name) {
@@ -62,7 +72,7 @@ layout: default
         }
         function paint(on) {
             like.setAttribute('aria-pressed', on);
-            like.textContent = on ? 'Liked' : 'Like';
+            like.querySelector('.post-action-label').textContent = on ? 'Liked' : 'Like';
         }
 
         paint(isLiked());
@@ -79,8 +89,8 @@ layout: default
                 navigator.share(shareData).catch(function () { });
             } else {
                 navigator.clipboard.writeText(shareData.url).then(function () {
-                    share.textContent = 'Link copied';
-                    setTimeout(function () { share.textContent = 'Share'; }, 2000);
+                    shareLabel.textContent = 'Link copied';
+                    setTimeout(function () { shareLabel.textContent = 'Share'; }, 2000);
                 });
             }
         });
